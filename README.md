@@ -1,10 +1,10 @@
-# Customer Support Call Transcript Processor
+# Customer Support AI Agent
 
-An AI-powered system for processing customer support call-center transcripts in real-time. Analyzes call transcripts to classify case types, determine intent, generate summaries, and derive deterministic dispositions for downstream systems.
+### This system is an AI-powered system to design to process call-center transcripts in real-time. These call center transcripts mimic a typical customer support call. The system analyzes call transcripts to classify case types, determine intent, generate summaries, and derive deterministic dispositions for downstream systems.
 
 ## Features
 
-- **Intelligent Classification**: Uses LLM to classify calls into case types (Technical Support, Billing, Account Management, Product Inquiry, Returns/Refunds, Other)
+- **Intelligent Classification**: Uses LLM to classify calls into case types (Technical Support, Billing, Account Management, Product Inquiry, Returns/Refunds, Other).
 - **Intent Detection**: Determines specific intent based on case type taxonomy
 - **Automatic Summarization**: Generates concise 2-3 sentence summaries
 - **Deterministic Disposition**: Rule-based disposition logic based on tool call patterns
@@ -17,7 +17,7 @@ The codebase follows a modular design pattern with clear separation of concerns:
 - **`config.py`** - Centralized constants and configuration (intent taxonomy, disposition mappings, API settings)
 - **`models.py`** - Type-safe data models using Python dataclasses (`CallInput`, `CallResult`)
 - **`disposition.py`** - Deterministic business logic for disposition mapping based on tool calls
-- **`llm_client.py`** - LLM API client with separated classification and summarization calls
+- **`llm_client.py`** - AI API client with separated classification and summarization calls
 - **`call_processor.py`** - Main orchestration workflow that coordinates all processing steps
 - **`ai_agent.py`** - Entry point and test execution
 - **`supabase_client.py`** - Database integration (ready for deployment when API keys are available)
@@ -30,12 +30,13 @@ The codebase follows a modular design pattern with clear separation of concerns:
 - **Error Handling**: Robust handling of edge cases and API responses with sensible defaults
 - **Code Quality**: Modular structure enables unit testing, mocking, and future enhancements
 
-## Setup
+## Setup and Dependencies
 
 ### Prerequisites
 
 - Python 3.8+
 - OpenRouter API key
+  - To create an API key, please see the [OpenRouter documentation](https://openrouter.ai/docs/api/reference/authentication) for detailed instructions (requires creation of an OpenRouter account).
 
 ### Installation
 
@@ -50,7 +51,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-2. Install dependencies in virtual evnironment:
+2. Install dependencies in virtual environment:
 ```bash
 pip install openai python-dotenv supabase
 ```
@@ -162,6 +163,9 @@ The system is designed to handle customer support scenarios across various B2C i
 - [ ] Unit tests and integration tests
 - [ ] Logging and monitoring
 - [ ] Support for multiple languages
+
+## Tech Stack
+- Python3
 
 ## License
 
